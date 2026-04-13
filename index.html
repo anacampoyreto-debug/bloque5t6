@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 6 · Block 5 · EXAM MODE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:linear-gradient(135deg,#2f0f46,#6d28d9,#ec4899);color:#222}
+.wrap{max-width:1100px;margin:auto}
+.card{background:white;padding:20px;border-radius:18px;margin-bottom:15px}
+h2{color:#7c3aed}
+.eng{font-weight:bold;font-size:20px}
+.pron{font-style:italic;color:#666}
+button{margin-top:8px;padding:10px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.speak{background:#7c3aed;color:white}
+.input{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid #ccc}
+.timer{font-size:22px;font-weight:bold;color:#7c3aed}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+<h2>🏆 EXAM MODE · LEVEL 10</h2>
+<p>Simulación real de examen oral. Sin mirar. Sin traducir. Solo actuar.</p>
+</div>
+
+<!-- TIMER -->
+
+<div class="card">
+<h2>⏱️ Timer (3 minutes)</h2>
+<div class="timer" id="timer">03:00</div>
+<button onclick="startTimer()">START</button>
+</div>
+
+<!-- MONOLOGUE -->
+
+<div class="card">
+<h2>1) Monologue (3 minutes)</h2>
+
+<p><strong>Topic:</strong> Your shopping habits</p>
+
+<ul>
+<li>Where do you usually shop?</li>
+<li>What kind of clothes do you like?</li>
+<li>Do you prefer cheap or expensive things?</li>
+<li>Have you ever returned something?</li>
+</ul>
+
+<button class="speak" onclick="speak(`I usually shop in...`)">🔊 START IDEA</button>
+
+<textarea class="input" placeholder="Write key ideas (not full text)"></textarea>
+
+</div>
+
+<!-- ROLE PLAY -->
+
+<div class="card">
+<h2>2) Role play</h2>
+
+<p><strong>Situation:</strong> You want to return a jacket.</p>
+
+<div class="eng">You: I bought this jacket yesterday.</div>
+<div class="eng">You: It is too big.</div>
+<div class="eng">You: I'd like a refund.</div>
+
+<button class="speak" onclick="speak(`I bought this jacket yesterday. It is too big. I'd like a refund.`)">🔊 PRACTICE</button>
+
+</div>
+
+<!-- MEDIATION -->
+
+<div class="card">
+<h2>3) Mediation</h2>
+
+<p>Tu amigo no habla inglés. Explícale:</p>
+
+<ul>
+<li>cómo devolver un producto</li>
+<li>qué necesita (receipt)</li>
+<li>qué puede decir</li>
+</ul>
+
+<input class="input" id="med1" placeholder="Example: First, you go to the shop...">
+<button class="speak" onclick="freeSpeak('med1')">🔊 SPEAK</button>
+
+</div>
+
+<!-- REACTION -->
+
+<div class="card">
+<h2>4) Quick reaction</h2>
+
+<p>Responde SIN pensar:</p>
+
+<div class="eng">Shop assistant: Can I help you?</div>
+<button class="speak" onclick="speak(`Yes, I'm looking for a jacket.`)">🔊 ANSWER</button>
+
+<div class="eng">Shop assistant: Do you have the receipt?</div>
+<button class="speak" onclick="speak(`Yes, here it is.`)">🔊 ANSWER</button>
+
+<div class="eng">Shop assistant: It is too expensive.</div>
+<button class="speak" onclick="speak(`Can you show me something cheaper?`)">🔊 ANSWER</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="card">
+<h2>🎯 FINAL TEST</h2>
+
+<p>Grábate diciendo esto SIN LEER:</p>
+
+<div class="eng">
+I went shopping yesterday. I bought a jacket, but it was too expensive and too big. So I went back to the shop and asked for a refund.
+</div>
+
+<button class="speak" onclick="speak(`I went shopping yesterday. I bought a jacket, but it was too expensive and too big. So I went back to the shop and asked for a refund.`)">🔊 LISTEN</button>
+
+</div>
+
+</div>
+
+<script>
+function speak(text){
+let u=new SpeechSynthesisUtterance(text);
+u.lang="en-GB";
+speechSynthesis.speak(u);
+}
+
+function freeSpeak(id){
+let text=document.getElementById(id).value;
+if(text){speak(text);}
+}
+
+function startTimer(){
+let time=180;
+let timer=document.getElementById("timer");
+let interval=setInterval(()=>{
+let min=Math.floor(time/60);
+let sec=time%60;
+timer.textContent=(min<10?"0":"")+min+":"+(sec<10?"0":"")+sec;
+time--;
+if(time<0) clearInterval(interval);
+},1000);
+}
+</script>
+
+</body>
+</html>
